@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: warehouse_meta
+    schema: meta
+    description: Immutable release and input provenance from the PostgreSQL loader.
+    tables:
+      - name: active_snapshot
+        description: Singleton pointer to the release selected for analysis.
+        config:
+          loaded_at_field: activated_at
+      - name: snapshot
+        description: One immutable warehouse release per input fingerprint.
+        config:
+          loaded_at_field: created_at
+      - name: snapshot_input
+        description: One input registration per release and input, with retrieval time and reporting coverage.
+        config:
+          loaded_at_field: extracted_at
+      - name: v_input_reconciliation
+        description: Warehouse control counts for manifest, raw, typed and curated records.
+  - name: warehouse_staging
+    schema: staging
+    description: Typed PostgreSQL source rows including excluded records and source lineage.
+    tables:
+      - name: cost_report
+        description: One typed cost-report record per release, source input and logical record number.
+      - name: hospital_reference
+        description: One typed hospital roster record per release, source input and logical record number.
+      - name: hospital_quality
+        description: All typed quality observations, including measures outside the curated scope.
+  - name: warehouse_analytics
+    schema: analytics
+    description: Curated PostgreSQL warehouse relations with snapshot-scoped keys and eligibility decisions.
+    tables:
+      - name: dim_hospital
+        description: Canonical facility identifiers and attributes from the selected roster release when available.
+      - name: dim_period
+        description: Shared period catalog keyed by role and exact inclusive date boundaries.
+      - name: dim_quality_measure
+        description: Curated quality measure labels, units and interpretation directions.
+      - name: fact_hospital_fiscal
+        description: Selected cost-report records at facility and exact fiscal interval grain within a release.
+      - name: fact_hospital_quality
+        description: Selected OP-18b and OP-22 observations at facility, measure and exact window grain within a release.

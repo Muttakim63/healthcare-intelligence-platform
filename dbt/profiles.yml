@@ -1,0 +1,12 @@
+healthcare_intelligence:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'healthcare') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_POSTGRES_PASSWORD') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'healthcare') }}"
+      schema: "{{ env_var('DBT_TARGET_SCHEMA', 'dbt_healthcare') }}"
+      threads: 4

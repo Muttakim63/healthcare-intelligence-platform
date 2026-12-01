@@ -1,0 +1,81 @@
+version: 2
+models:
+- name: stg_warehouse_snapshot
+  description: One captured active warehouse release per build.
+  columns:
+  - name: snapshot_id
+    description: Warehouse release identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: snapshot_sha256
+    description: Fingerprint of the selected immutable input set.
+    data_tests:
+    - not_null
+- name: stg_warehouse_inputs
+  description: One input registration per selected release and input.
+  columns:
+  - &id001
+    name: snapshot_id
+    description: Warehouse release captured at the start of the build.
+    data_tests:
+    - not_null
+  - name: input_id
+    description: Original input identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: input_key
+    description: Source-specific input label in the release.
+    data_tests:
+    - not_null
+    - unique
+  - name: extracted_at
+    description: Artifact retrieval time, independent of data publication and reporting period.
+    data_tests:
+    - not_null
+- name: stg_cost_report
+  description: Typed cost filings from the selected release, including excluded filings.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns:
+        - snapshot_id
+        - input_id
+        - source_record_number
+  columns: &id002
+  - *id001
+  - name: input_id
+    description: Warehouse identifier of the original input.
+    data_tests:
+    - not_null
+  - name: source_record_number
+    description: Logical record number in the source input.
+    data_tests:
+    - not_null
+  - name: facility_id
+    description: Normalized CMS Certification Number. Unresolved identifiers are null.
+  - name: row_status
+    description: Warehouse row disposition, including exclusions.
+    data_tests:
+    - not_null
+- name: stg_hospital_reference
+  description: Typed reference roster rows from the selected release, including identity conflicts.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns:
+        - snapshot_id
+        - input_id
+        - source_record_number
+  columns: *id002
+- name: stg_hospital_quality
+  description: Typed quality rows from the selected release, including non-curated measures.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns:
+        - snapshot_id
+        - input_id
+        - source_record_number
+  columns: *id002

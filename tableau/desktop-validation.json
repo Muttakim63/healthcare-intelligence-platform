@@ -1,0 +1,76 @@
+{
+  "automated_checks": {
+    "independent_hyper_reconciliation": "passed",
+    "public_schema_projection": "passed",
+    "pytest_passed": 25,
+    "scaffold_smoke_tests_passed": 5,
+    "tableau_cli_help": "passed"
+  },
+  "dashboard_views_visually_inspected": [
+    "Executive Overview",
+    "Financial Intelligence",
+    "Hospital Operations",
+    "Quality & Performance",
+    "Financial Scenarios",
+    "Data Quality & Methodology"
+  ],
+  "desktop_open_verified": true,
+  "in_view_tooltip_hover_verified": false,
+  "observed_control_values": {
+    "exact_numeric_quality_scores": {
+      "OP-18b": 677,
+      "OP-22": 1477
+    },
+    "fy2023_reporting_hospitals": 3310,
+    "fy2024_critical_access_hospitals": 1340,
+    "fy2024_executive_totals": {
+      "net_patient_revenue_usd_billions_display": 1439.59,
+      "reporting_hospitals": 5788,
+      "weighted_occupancy_percent_display": 67.0,
+      "weighted_patient_service_margin_percent_display": -2.49
+    },
+    "fy2024_financial_detail": {
+      "filings_after_clearing": 5788,
+      "utah_filings": 54
+    },
+    "fy2024_operating_expenses_usd_billions_display": 1499.95,
+    "fy2024_operations_scatter_marks": {
+      "alaska": 24,
+      "all_states": 5688,
+      "all_states_after_reset": 5688
+    },
+    "fy2024_reported_net_income_usd_billions_display": 107.13,
+    "hypothetical_margins_percent_display": {
+      "+0% revenue, +0% expense": -2.49,
+      "+0% revenue, +3% expense": -5.57,
+      "+2% revenue, +0% expense": -0.48
+    },
+    "source_input_counts": {
+      "Care Compare quality": 117933,
+      "Cost reports": 12218,
+      "Hospital reference": 5381
+    }
+  },
+  "package": "Healthcare Operations and Financial Intelligence.twbx",
+  "package_sha256": "b07c60d99974a05132acab6b62312764134c7fe8168bb3526727bc3565d0c7ee",
+  "published": false,
+  "runtime_log": {
+    "error_severity_events": 0,
+    "logical_query_cache_fallbacks": 6,
+    "observed_outcome": "The affected charts and cards refreshed and displayed the reconciled values."
+  },
+  "software": {
+    "application": "Tableau Public Desktop",
+    "build": "20263.26.1120.1648",
+    "platform": "macOS Apple silicon",
+    "version": "2026.3.2"
+  },
+  "tooltip_editor_field_bindings_verified": [
+    "Hospital financial detail",
+    "Beds and inpatient discharges by hospital",
+    "Occupancy and ED scores · exact dates"
+  ],
+  "verification_date": "2026-11-30",
+  "visual_render_verified": true,
+  "worksheets_queried_in_desktop_log": 27
+}

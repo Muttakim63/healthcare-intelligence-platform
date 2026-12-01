@@ -1,0 +1,193 @@
+version: 2
+models:
+- name: hospital_financial_overview
+  description: Annual hospital finances and revenue change over contiguous annual periods.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns: &id001
+        - snapshot_id
+        - facility_id
+        - fiscal_end_year
+  columns:
+  - &id002
+    name: snapshot_id
+    description: Warehouse release captured at the start of the build.
+    data_tests:
+    - not_null
+  - &id003
+    name: facility_id
+    description: Normalized six-character CMS Certification Number stored as text.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_hospital')
+          field: facility_id
+  - &id004
+    name: period_id
+    description: Warehouse period key. Its role distinguishes fiscal and quality intervals.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_reporting_period')
+          field: period_id
+  - name: fiscal_end_year
+    description: Actual fiscal end year.
+    data_tests:
+    - not_null
+  - name: revenue_yoy_fraction
+    description: Revenue change divided by positive prior revenue where a contiguous year exists.
+- name: utilization_trends
+  description: Annual hospital utilization and change over contiguous annual periods.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns: *id001
+  columns:
+  - *id002
+  - *id003
+  - *id004
+  - name: fiscal_end_year
+    description: Actual fiscal end year.
+    data_tests:
+    - not_null
+  - name: occupancy_change_fraction
+    description: Current minus prior occupancy when both contiguous reports are eligible.
+- name: quality_measure_comparison
+  description: Observation and unweighted cohort median by exact measure, window and roster type.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns:
+        - snapshot_id
+        - facility_id
+        - measure_id
+        - period_id
+  columns:
+  - *id002
+  - *id003
+  - *id004
+  - name: measure_id
+    description: Curated normalized CMS measure identifier.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_quality_measure')
+          field: measure_id
+  - name: fiscal_alignment
+    description: Whether a fiscal filing exists for the facility and quality window.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - no_fiscal_facility
+          - exact_window
+          - same_end_year_different_window
+          - different_end_year
+  - name: numeric_facility_count
+    description: Number of numeric reporters in the cohort, including the subject if numeric.
+    data_tests:
+    - not_null
+  - name: median_facility_score
+    description: Unweighted median over numeric scores, including eligible suppressed-footnote numeric scores.
+- name: hospital_operations_scorecard
+  description: Annual fiscal scorecard with separately attached exact-window ED measures.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns: *id001
+  columns:
+  - *id002
+  - *id003
+  - *id004
+  - name: fiscal_end_year
+    description: Actual fiscal end year.
+    data_tests:
+    - not_null
+  - name: op22_fraction
+    description: Exact-window ED left-without-being-seen fraction, if numeric.
+  - name: op22_status
+    description: Exact-window OP-22 score status or absence of an exact match.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - reported_numeric
+          - reported_text
+          - suppressed
+          - unavailable
+          - not_applicable
+          - invalid
+          - no_exact_window
+  - name: op18b_minutes
+    description: Exact-window eligible ED visit duration in minutes, if numeric.
+  - name: op18b_status
+    description: Exact-window OP-18b score status or absence of an exact match.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - reported_numeric
+          - reported_text
+          - suppressed
+          - unavailable
+          - not_applicable
+          - invalid
+          - no_exact_window
+- name: hospital_source_coverage
+  description: Facility-level presence and unmatched reporting across roster, fiscal and curated quality.
+  columns:
+  - *id002
+  - name: facility_id
+    description: Normalized CMS Certification Number.
+    data_tests:
+    - not_null
+    - unique
+  - name: fact_coverage
+    description: Presence of accepted fiscal and curated quality facts.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - finance_and_quality
+          - finance_only
+          - quality_only
+          - outside_both_fact_cohorts
+  - name: exact_quality_observations
+    description: Curated quality observations with an exact fiscal window.
+    data_tests:
+    - not_null
+- name: warehouse_input_coverage
+  description: Counts by input and typed row disposition, including unresolved identifiers.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns:
+        - snapshot_id
+        - input_id
+        - row_status
+  columns:
+  - *id002
+  - name: input_id
+    description: Warehouse input identifier.
+    data_tests:
+    - not_null
+  - name: row_status
+    description: Typed row disposition.
+    data_tests:
+    - not_null
+  - name: typed_rows
+    description: Count of typed records with this disposition.
+    data_tests:
+    - not_null
+  - name: unresolved_identifier_rows
+    description: Typed rows without a valid normalized CCN.
+    data_tests:
+    - not_null

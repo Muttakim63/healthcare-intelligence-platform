@@ -1,0 +1,194 @@
+version: 2
+models:
+- name: dim_hospital
+  description: One hospital per selected release. Roster attributes reflect roster vintage.
+  columns:
+  - &id001
+    name: snapshot_id
+    description: Warehouse release captured at the start of the build.
+    data_tests:
+    - not_null
+  - name: facility_id
+    description: Normalized CMS Certification Number stored as text.
+    data_tests:
+    - not_null
+    - unique
+  - name: display_name_source
+    description: Source selected for the display label.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - roster
+          - cost_report
+          - quality
+  - name: roster_published_on
+    description: Release date of the usable roster row when published.
+  - name: has_roster
+    description: Whether this facility has a usable roster record.
+    data_tests:
+    - not_null
+- name: dim_reporting_period
+  description: One used period per exact start, end and role.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns:
+        - period_kind
+        - period_start
+        - period_end
+  columns:
+  - name: period_id
+    description: Warehouse period key.
+    data_tests:
+    - not_null
+    - unique
+  - name: period_kind
+    description: Role of the period.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - fiscal
+          - quality
+  - name: period_start
+    description: Inclusive first date.
+    data_tests:
+    - not_null
+  - name: period_end
+    description: Inclusive last date.
+    data_tests:
+    - not_null
+- name: dim_quality_measure
+  description: One definition per curated CMS measure.
+  columns:
+  - name: measure_id
+    description: Normalized CMS identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: score_unit
+    description: Unit used for the stored score.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - minutes
+          - fraction
+  - name: better_direction
+    description: Direction associated with better performance.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - lower
+          - higher
+- name: fct_hospital_financial
+  description: One financial record per facility and exact fiscal period in the selected release.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns: &id002
+        - snapshot_id
+        - facility_id
+        - period_id
+  columns:
+  - *id001
+  - &id003
+    name: facility_id
+    description: Normalized six-character CMS Certification Number stored as text.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_hospital')
+          field: facility_id
+  - &id004
+    name: period_id
+    description: Warehouse period key. Its role distinguishes fiscal and quality intervals.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_reporting_period')
+          field: period_id
+  - name: net_patient_revenue
+    description: Reported net patient revenue in USD.
+  - name: operating_expenses
+    description: Reported operating expenses in USD.
+  - name: patient_service_income
+    description: Calculated net patient revenue less operating expenses for eligible filings.
+  - name: margin_denominator_revenue
+    description: Net patient revenue from the same eligible filings as calculated patient service income.
+- name: fct_hospital_utilization
+  description: One utilization record per facility and exact fiscal period in the selected release.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns: *id002
+  columns:
+  - *id001
+  - *id003
+  - *id004
+  - name: beds
+    description: Reported beds, a capacity level to compare within a period.
+  - name: occupancy_status
+    description: Disposition of the reported bed-day pair.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - missing
+          - zero_capacity
+          - above_capacity
+          - eligible
+  - name: occupancy_inpatient_days
+    description: Inpatient days for eligible occupancy pairs.
+  - name: occupancy_available_bed_days
+    description: Available bed days for eligible occupancy pairs.
+  - name: bed_occupancy
+    description: Inpatient days divided by available bed days for the eligible pair.
+- name: fct_hospital_quality
+  description: One observation per facility, supported measure and exact quality window.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns:
+        - snapshot_id
+        - facility_id
+        - measure_id
+        - period_id
+  columns:
+  - *id001
+  - *id003
+  - *id004
+  - name: measure_id
+    description: Curated normalized CMS measure identifier.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_quality_measure')
+          field: measure_id
+  - name: score
+    description: Reported numeric value. Null when score status is nonnumeric.
+  - name: score_status
+    description: Source-derived reporting or suppression status.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - reported_numeric
+          - reported_text
+          - suppressed
+          - unavailable
+          - not_applicable
+          - invalid
+  - name: sample_count
+    description: Published sample count when numeric.

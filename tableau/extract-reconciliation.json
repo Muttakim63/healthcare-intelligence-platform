@@ -1,0 +1,128 @@
+{
+  "annual": [
+    {
+      "cost_per_discharge": 33474.87821609418,
+      "cost_per_inpatient_day": 6098.2048071003255,
+      "discharges": 19127355,
+      "eligible_available_days": 158363593,
+      "filings": 3310,
+      "fiscal_end_year": 2023,
+      "margin_filings": 3221,
+      "margin_income": -22480677866,
+      "margin_revenue": 769280301019,
+      "net_income": 54322115974,
+      "net_patient_revenue": 769245957430,
+      "occupied_bed_days": 103508262,
+      "operating_expenses": 801405520840,
+      "paired_cost_days": 103508262,
+      "paired_cost_discharges": 19127355,
+      "paired_day_costs": 631214580903,
+      "paired_discharge_costs": 640285879221,
+      "revenue_filings": 3223,
+      "weighted_margin": -0.029222999518149318,
+      "weighted_occupancy": 0.6536114774814437
+    },
+    {
+      "cost_per_discharge": 35527.97227916086,
+      "cost_per_inpatient_day": 6205.884161370404,
+      "discharges": 33384379,
+      "eligible_available_days": 279041548,
+      "filings": 5788,
+      "fiscal_end_year": 2024,
+      "margin_filings": 5563,
+      "margin_income": -35978208481,
+      "margin_revenue": 1443025783912,
+      "net_income": 107132961608,
+      "net_patient_revenue": 1439593007818,
+      "occupied_bed_days": 186970700,
+      "operating_expenses": 1499953877206,
+      "paired_cost_days": 186983134,
+      "paired_cost_discharges": 33384379,
+      "paired_day_costs": 1160395669734,
+      "paired_discharge_costs": 1186079291669,
+      "revenue_filings": 5570,
+      "weighted_margin": -0.02493247791003716,
+      "weighted_occupancy": 0.6700460965045966
+    }
+  ],
+  "annual_leading_zero_ccns": 1470,
+  "extracts": {
+    "annual": {
+      "records": 9098,
+      "sha256": "03ed7d6aa7b348a273816d831954dbd5b8b51df69cf2d7bf9158c971ba161736"
+    },
+    "coverage": {
+      "records": 17,
+      "sha256": "334c0e5d4ceacb75dc432cd59a2c49b26bf364cded6790d34479ef7e02fe8bbc"
+    },
+    "quality": {
+      "records": 9246,
+      "sha256": "b8923b5a00d0761483dc2f5d30f5d0758b5457d64fc35f12878ce0f94047c524"
+    },
+    "scenario_basis": {
+      "records": 1,
+      "sha256": "a5c2127c9962ed393aaf4233adfa210933e56e36058b135c11b6747196d73166"
+    },
+    "scenario_grid": {
+      "records": 16,
+      "sha256": "1512ea4ea46aa9be04eab2f04b3b1da415f019c355d3d87e2e04831e120b82b8"
+    }
+  },
+  "manifest_run_id": "20261127T143538874732Z-a9a7f55a",
+  "ops_scatter_fy2024": {
+    "ak_marks": 24,
+    "all_states_marks": 5688
+  },
+  "original_and_backup_sha256": "d37d6d176ea0480e5096655252bc2133ffdbdb859ccca64e8bf8c7e242b00eee",
+  "package_sha256": "b07c60d99974a05132acab6b62312764134c7fe8168bb3526727bc3565d0c7ee",
+  "published_source_counts": {
+    "Care Compare quality": 117933,
+    "Cost reports": 12218,
+    "Hospital reference": 5381
+  },
+  "quality": [
+    {
+      "annual_exact": 777,
+      "annual_numeric": 677,
+      "annual_with_margin": 665,
+      "annual_with_occupancy": 670,
+      "measure_id": "OP_18B",
+      "numeric": 4042,
+      "published": 4623,
+      "window_end": "2024-09-30",
+      "window_start": "2023-10-01"
+    },
+    {
+      "annual_exact": 1808,
+      "annual_numeric": 1477,
+      "annual_with_margin": 1473,
+      "annual_with_occupancy": 1469,
+      "measure_id": "OP_22",
+      "numeric": 3854,
+      "published": 4623,
+      "window_end": "2023-12-31",
+      "window_start": "2023-01-01"
+    }
+  ],
+  "reference": "Previously reconciled PostgreSQL/dbt warehouse control totals and the pinned statistical analysis release",
+  "scenario": {
+    "n_hospitals": 5563,
+    "observed_margin": -0.02493247791003716,
+    "selected_checks": {
+      "+0% revenue, +0% expense": -0.02493247791003716,
+      "+0% revenue, +3% expense": -0.05568045224733831,
+      "+2% revenue, +0% expense": -0.004835762656899186
+    },
+    "verified_grid_cells": 16
+  },
+  "transitions": [
+    {
+      "fiscal_end_year": 2024,
+      "n": 3181
+    }
+  ],
+  "utah_financial_detail_fy2024": {
+    "filings": 54,
+    "weighted_margin": 0.10709408796045779
+  }
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthcare-operations-financial-intelligence"
+version = "0.1.0"
+description = "Hospital leadership analytics using public CMS data"
+requires-python = ">=3.11,<3.14"
+dependencies = []
+
+[project.optional-dependencies]
+warehouse = ["dbt-core>=1.10,<1.11", "dbt-postgres>=1.9,<1.10", "psycopg[binary]>=3.2,<4"]
+analysis = [
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<4",
+    "scipy>=1.14,<2",
+    "statsmodels>=0.14.4,<1",
+    "matplotlib>=3.9,<4",
+    "ipykernel>=6.29,<8",
+    "jupyterlab>=4,<5",
+    "nbconvert>=7.16,<8",
+]
+tableau = ["tableauhyperapi>=0.0.23576,<1", "lxml>=5,<8"]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+include = ["src", "src.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

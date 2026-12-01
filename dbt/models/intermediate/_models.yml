@@ -1,0 +1,69 @@
+version: 2
+models:
+- name: int_fiscal_periods
+  description: All selected fiscal filings with metric eligibility and annual candidate counts.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns:
+        - snapshot_id
+        - facility_id
+        - period_id
+  columns:
+  - &id001
+    name: snapshot_id
+    description: Warehouse release captured at the start of the build.
+    data_tests:
+    - not_null
+  - name: fiscal_start
+    description: Inclusive fiscal start date.
+    data_tests:
+    - not_null
+  - name: fiscal_end
+    description: Inclusive fiscal end date.
+    data_tests:
+    - not_null
+  - name: annual_candidate_count
+    description: "Count of 350\u2013380 day filings for this facility and actual end year."
+    data_tests:
+    - not_null
+- name: int_annual_fiscal_periods
+  description: One fiscal period per facility and end year when exactly one full-length filing exists.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns:
+        - snapshot_id
+        - facility_id
+        - fiscal_end_year
+  columns:
+  - *id001
+  - name: fiscal_end_year
+    description: Calendar year of the actual fiscal period end.
+    data_tests:
+    - not_null
+  - name: prior_fiscal_end
+    description: End of the preceding annual candidate. Continuity is checked before comparisons.
+- name: int_supported_quality_alignment
+  description: Each curated observation classified by exact fiscal window compatibility.
+  data_tests:
+  - unique_grain:
+      arguments:
+        columns:
+        - snapshot_id
+        - facility_id
+        - measure_id
+        - period_id
+  columns:
+  - *id001
+  - name: fiscal_alignment
+    description: Best available CCN and fiscal-window match.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - no_fiscal_facility
+          - exact_window
+          - same_end_year_different_window
+          - different_end_year
